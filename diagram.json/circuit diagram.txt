@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "author": "Akash Gothe",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 82.8,
+      "left": -82.6,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -13.2,
+      "left": 157.4,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 147.95,
+      "left": -134.4,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 71.15,
+      "left": 124.8,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.1", "led1:C", "black", [ "h-62.21", "v-19.2", "h9.6", "v0" ] ],
+    [ "esp:2", "r1:1", "green", [ "h72.04", "v76.8", "h-307.2" ] ],
+    [ "led1:A", "r1:2", "green", [ "v0" ] ],
+    [ "esp:4", "r2:1", "green", [ "h14.44", "v-67.2" ] ],
+    [ "led2:A", "r2:2", "green", [ "v48" ] ],
+    [ "led2:C", "esp:GND.2", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
